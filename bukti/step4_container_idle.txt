@@ -1,0 +1,22 @@
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ docker ps --format 'table {{.Names}}\t{{.Image}}\t{{.Status}}'
+NAMES          IMAGE                STATUS
+umkm-katalog   python:3.12-alpine   Up 19 seconds
+umkm-redis     redis:7-alpine       Up 46 seconds
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.PIDs}}'
+NAME           CPU %     MEM USAGE / LIMIT   MEM %     PIDS
+umkm-katalog   0.02%     11.93MiB / 64MiB    18.64%    1
+umkm-redis     0.76%     3.848MiB / 64MiB    6.01%     6
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ curl -s http://127.0.0.1:18660/produk && echo
+{"produk": [{"sku": "KOP-01", "nama": "Kopi Arabika 250g", "harga": 38000, "stok": 42}, {"sku": "TEH-02", "nama": "Teh Hijau Celup", "harga": 18000, "stok": 65}, {"sku": "GUL-03", "nama": "Gula Aren Cair 500ml", "harga": 29000, "stok": 30}], "alokasi_mb": 0}
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ docker exec umkm-katalog sh -c 'cat /sys/fs/cgroup/memory.current /sys/fs/cgroup/memory.swap.current'
+memory.current=14352384 byte
+memory.max=67108864 byte
+memory.swap.current=0 byte
+memory.swap.max=67108864 byte
+anon 11714560
+file 1097728
+pgfault 38627
+pgmajfault 0

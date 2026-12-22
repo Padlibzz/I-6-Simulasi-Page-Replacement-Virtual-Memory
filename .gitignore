@@ -1,0 +1,5 @@
+__pycache__/
+*.pyc
+buat_laporan.py
+capture_steps.sh
+bukti/ttd_padli.png

@@ -1,0 +1,40 @@
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ python3 simulasi_page.py --mode nim --frames 4
+NIM             : 250660121036
+Reference string: 2 5 0 6 6 0 1 2 1 0 3 6 (panjang=12, unik=[0, 1, 2, 3, 5, 6])
+Tie-break OPT   : halaman paling lama masuk memori dipilih lebih dulu
+
+[FIFO] (4 frame)
+  t  :  1  2  3  4  5  6  7  8  9 10 11 12
+ ref :  2  5  0  6  6  0  1  2  1  0  3  6
+ ------------------------------------------
+ F1  :  2  2  2  2  2  2  1  1  1  1  1  1
+ F2  :  -  5  5  5  5  5  5  2  2  2  2  2
+ F3  :  -  -  0  0  0  0  0  0  0  0  3  3
+ F4  :  -  -  -  6  6  6  6  6  6  6  6  6
+ sts :  F  F  F  F  H  H  F  F  H  H  F  H
+ out :  -  -  -  -  -  -  2  5  -  -  0  -
+ => 7 fault, 5 hit (fault rate 58.33%, hit ratio 41.67%)
+
+[LRU] (4 frame)
+  t  :  1  2  3  4  5  6  7  8  9 10 11 12
+ ref :  2  5  0  6  6  0  1  2  1  0  3  6
+ ------------------------------------------
+ F1  :  2  2  2  2  2  2  1  1  1  1  1  1
+ F2  :  -  5  5  5  5  5  5  2  2  2  2  6
+ F3  :  -  -  0  0  0  0  0  0  0  0  0  0
+ F4  :  -  -  -  6  6  6  6  6  6  6  3  3
+ sts :  F  F  F  F  H  H  F  F  H  H  F  F
+ out :  -  -  -  -  -  -  2  5  -  -  6  2
+ => 8 fault, 4 hit (fault rate 66.67%, hit ratio 33.33%)
+
+[Optimal] (4 frame)
+  t  :  1  2  3  4  5  6  7  8  9 10 11 12
+ ref :  2  5  0  6  6  0  1  2  1  0  3  6
+ ------------------------------------------
+ F1  :  2  2  2  2  2  2  2  2  2  2  3  3
+ F2  :  -  5  5  5  5  5  1  1  1  1  1  1
+ F3  :  -  -  0  0  0  0  0  0  0  0  0  0
+ F4  :  -  -  -  6  6  6  6  6  6  6  6  6
+ sts :  F  F  F  F  H  H  F  H  H  H  F  H
+ out :  -  -  -  -  -  -  5  -  -  -  2  -
+ => 6 fault, 6 hit (fault rate 50.00%, hit ratio 50.00%)

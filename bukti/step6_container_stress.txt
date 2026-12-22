@@ -1,0 +1,27 @@
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ curl -s 'http://127.0.0.1:18660/alokasi?mb=56' && echo
+{"ditambah_mb": 56, "total_alokasi_mb": 56}
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ docker stats --no-stream --format 'table {{.Name}}\t{{.CPUPerc}}\t{{.MemUsage}}\t{{.MemPerc}}\t{{.PIDs}}'
+NAME           CPU %     MEM USAGE / LIMIT   MEM %     PIDS
+umkm-katalog   0.02%     63.84MiB / 64MiB    99.75%    1
+umkm-redis     0.72%     3.598MiB / 64MiB    5.62%     6
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ docker exec umkm-katalog sh -c 'memory.current, swap.current, memory.stat'
+memory.current=65015808 byte
+memory.swap.current=7761920 byte
+anon 63066112
+file 0
+pgfault 54102
+pgmajfault 194
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ free -h && vmstat 1 5
+               total        used        free      shared  buff/cache   available
+Mem:           5,7Gi       4,7Gi       116Mi       7,6Mi       1,1Gi       970Mi
+Swap:          6,0Gi       3,0Gi       3,0Gi
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 1  0 3145844 119328  21964 1119660  502 1150  1870  1756 2671   23 24  9 66  0  0  0
+ 0  0 3145816 118860  21964 1119656   40    0    40     0 2753 5109 15  9 76  0  0  0
+ 3  0 3145744 118572  21964 1119656   48    0    48     0 3596 8470 27 16 57  0  0  0
+ 0  0 3145732 118572  21964 1119656   16    0    16    20 2661 4533 12  8 79  0  0  0
+ 0  0 3145724 118348  21972 1119656   12    0    12    80 3044 6074 18 11 70  1  0  0

@@ -1,0 +1,24 @@
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ free -h
+               total        used        free      shared  buff/cache   available
+Mem:           5,7Gi       4,7Gi       150Mi       7,6Mi       1,1Gi       1,0Gi
+Swap:          6,0Gi       3,0Gi       3,0Gi
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ vmstat 1 5
+procs -----------memory---------- ---swap-- -----io---- -system-- -------cpu-------
+ r  b   swpd   free   buff  cache   si   so    bi    bo   in   cs us sy id wa st gu
+ 3  0 3145720 153704  22036 1132656  503 1149  1873  1754 2669   23 24  9 66  0  0  0
+ 0  0 3145720 140456  22044 1133960   48    0   208   108 3669 7056 34 16 49  1  0  0
+ 1  0 3145720 142152  22044 1134148  108    0   108     8 3062 6004 24 12 64  0  0  0
+ 0  0 3145720 144992  22044 1134148    0    0     0     0 2408 3888  9  8 82  0  0  0
+ 0  0 3145720 145636  22044 1134212  108    0   304     0 3638 8439 34 17 49  0  0  0
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ grep -E '^(MemTotal|MemFree|MemAvailable|Buffers|Cached|SwapTotal|SwapFree|AnonPages|PageTables):' /proc/meminfo
+MemTotal:        5936888 kB
+MemFree:          145636 kB
+MemAvailable:    1037012 kB
+Buffers:           22044 kB
+Cached:          1048420 kB
+SwapTotal:       6291448 kB
+SwapFree:        3145728 kB
+AnonPages:       3977640 kB
+PageTables:        87164 kB

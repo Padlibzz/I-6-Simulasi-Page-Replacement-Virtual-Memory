@@ -1,0 +1,22 @@
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ grep -E '^(PRETTY_NAME|VERSION)=' /etc/os-release && uname -a
+VERSION="22.3 (Zena)"
+PRETTY_NAME="Linux Mint 22.3"
+Linux Potato 7.0.0-43-generic #43~24.04.1-Ubuntu SMP PREEMPT_DYNAMIC Sat Oct 31 06:52:47 UTC 2 x86_64 x86_64 x86_64 GNU/Linux
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ lscpu | grep -E '^(Architecture|Model name|CPU\(s\):|Address sizes)'
+Architecture:                            x86_64
+Address sizes:                           43 bits physical, 48 bits virtual
+CPU(s):                                  2
+Model name:                              AMD 3020e with Radeon Graphics
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ free -h && swapon --show
+               total        used        free      shared  buff/cache   available
+Mem:           5,7Gi       4,7Gi       115Mi       8,2Mi       1,1Gi       988Mi
+Swap:          6,0Gi       3,0Gi       3,0Gi
+NAME                 TYPE SIZE USED PRIO
+/swapfile            file   2G 1,5G   -1
+/swapfile_additional file   4G 1,5G   -1
+
+[1;32mpadli@Potato[0m:[1;34m~/TI-6D[0m$ docker --version && docker info --format '{{.ServerVersion}} | cgroup={{.CgroupVersion}} driver={{.CgroupDriver}}'
+Docker version 29.10.0, build fdd4b8e
+29.10.0 | cgroup=2 driver=systemd
